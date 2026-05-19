@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개인 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .skill-bar {
+            transition: width 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- 네비게이션 -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold gradient-text">Portfolio</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-purple-600 transition">홈</a>
+                    <a href="#projects" class="text-gray-600 hover:text-purple-600 transition">프로젝트</a>
+                    <a href="#skills" class="text-gray-600 hover:text-purple-600 transition">스킬</a>
+                </div>
+                <button id="menuBtn" class="md:hidden">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <!-- 모바일 메뉴 -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-4">
+                <a href="#home" class="block text-gray-600 hover:text-purple-600 transition">홈</a>
+                <a href="#projects" class="block text-gray-600 hover:text-purple-600 transition">프로젝트</a>
+                <a href="#skills" class="block text-gray-600 hover:text-purple-600 transition">스킬</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 섹션 -->
+    <section id="home" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto text-center fade-in">
+            <div class="mb-8">
+                <div class="w-32 h-32 mx-auto bg-gradient-to-br from-purple-500 to-indigo-600 rounded-full flex items-center justify-center shadow-lg">
+                    <i data-lucide="user" class="w-16 h-16 text-white"></i>
+                </div>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                안녕하세요, <span class="gradient-text">개발자</span>입니다
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-600 mb-8">
+                사용자 경험을 최우선으로 생각하는 풀스택 개발자
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#projects" class="px-8 py-3 bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-full font-medium hover:shadow-lg transition">
+                    프로젝트 보기
+                </a>
+            </div>
+            <div class="mt-12 flex justify-center space-x-6">
+                <a href="#" class="text-gray-400 hover:text-purple-600 transition">
+                    <i data-lucide="github" class="w-6 h-6"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-purple-600 transition">
+                    <i data-lucide="linkedin" class="w-6 h-6"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-purple-600 transition">
+                    <i data-lucide="mail" class="w-6 h-6"></i>
+                </a>
+            </div>
+            
+            <!-- 연락처 정보 -->
+            <div class="mt-16 grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="p-5 bg-white rounded-2xl shadow-sm card-hover">
+                    <i data-lucide="mail" class="w-7 h-7 mx-auto mb-3 text-purple-600"></i>
+                    <h3 class="font-bold mb-1 text-sm">이메일</h3>
+                    <p class="text-gray-600 text-sm">example@email.com</p>
+                </div>
+                <div class="p-5 bg-white rounded-2xl shadow-sm card-hover">
+                    <i data-lucide="phone" class="w-7 h-7 mx-auto mb-3 text-purple-600"></i>
+                    <h3 class="font-bold mb-1 text-sm">전화</h3>
+                    <p class="text-gray-600 text-sm">010-1234-5678</p>
+                </div>
+                <div class="p-5 bg-white rounded-2xl shadow-sm card-hover">
+                    <i data-lucide="map-pin" class="w-7 h-7 mx-auto mb-3 text-purple-600"></i>
+                    <h3 class="font-bold mb-1 text-sm">위치</h3>
+                    <p class="text-gray-600 text-sm">서울, 대한민국</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 프로젝트 섹션 -->
+    <section id="projects" class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+                <span class="gradient-text">프로젝트</span>
+            </h2>
+            <p class="text-gray-600 text-center mb-12">진행한 프로젝트들을 소개합니다</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 프로젝트 카드 1 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center">
+                        <i data-lucide="layout" class="w-16 h-16 text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">웹 애플리케이션</h3>
+                        <p class="text-gray-600 mb-4">React와 Node.js를 사용한 풀스택 웹 애플리케이션 개발</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm">React</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm">Node.js</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 프로젝트 카드 2 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center">
+                        <i data-lucide="smartphone" class="w-16 h-16 text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">모바일 앱</h3>
+                        <p class="text-gray-600 mb-4">React Native를 사용한 크로스 플랫폼 모바일 앱 개발</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-pink-100 text-pink-600 rounded-full text-sm">React Native</span>
+                            <span class="px-3 py-1 bg-pink-100 text-pink-600 rounded-full text-sm">Firebase</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 프로젝트 카드 3 -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center">
+                        <i data-lucide="database" class="w-16 h-16 text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">데이터 분석 플랫폼</h3>
+                        <p class="text-gray-600 mb-4">Python과 Django를 사용한 데이터 분석 대시보드</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-cyan-100 text-cyan-600 rounded-full text-sm">Python</span>
+                            <span class="px-3 py-1 bg-cyan-100 text-cyan-600 rounded-full text-sm">Django</span>
+                            <span class="px-3 py-1 bg-cyan-100 text-cyan-600 rounded-full text-sm">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 스킬 섹션 -->
+    <section id="skills" class="py-20 px-6 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+                <span class="gradient-text">기술 스택</span>
+            </h2>
+            <p class="text-gray-600 text-center mb-12">사용 가능한 기술들입니다</p>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- 프론트엔드 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i data-lucide="monitor" class="w-6 h-6 mr-2 text-purple-600"></i>
+                        프론트엔드
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">React / Next.js</span>
+                                <span class="text-purple-600">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-purple-500 to-indigo-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">TypeScript</span>
+                                <span class="text-purple-600">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-purple-500 to-indigo-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">TailwindCSS</span>
+                                <span class="text-purple-600">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-purple-500 to-indigo-600 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 백엔드 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i data-lucide="server" class="w-6 h-6 mr-2 text-purple-600"></i>
+                        백엔드
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Node.js / Express</span>
+                                <span class="text-purple-600">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-purple-500 to-indigo-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">Python / Django</span>
+                                <span class="text-purple-600">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-purple-500 to-indigo-600 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">PostgreSQL / MongoDB</span>
+                                <span class="text-purple-600">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-purple-500 to-indigo-600 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 기타 스킬 -->
+            <div class="mt-12">
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <i data-lucide="tool" class="w-6 h-6 mr-2 text-purple-600"></i>
+                    기타 도구
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-4 py-2 bg-white rounded-full shadow-sm text-gray-700">Git</span>
+                    <span class="px-4 py-2 bg-white rounded-full shadow-sm text-gray-700">Docker</span>
+                    <span class="px-4 py-2 bg-white rounded-full shadow-sm text-gray-700">AWS</span>
+                    <span class="px-4 py-2 bg-white rounded-full shadow-sm text-gray-700">Figma</span>
+                    <span class="px-4 py-2 bg-white rounded-full shadow-sm text-gray-700">Jira</span>
+                    <span class="px-4 py-2 bg-white rounded-full shadow-sm text-gray-700">VS Code</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 푸터 -->
+    <footer class="py-8 px-6 bg-gray-900 text-white">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-400">© 2024 Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lucide 아이콘 초기화
+        lucide.createIcons();
+        
+        // 모바일 메뉴 토글
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 스무스 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // 모바일 메뉴 닫기
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // 스크롤 시 네비게이션 배경 변경
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
